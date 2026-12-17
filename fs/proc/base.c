@@ -806,6 +806,9 @@ static bool has_pid_permissions(struct pid_namespace *pid,
 				 struct task_struct *task,
 				 int hide_pid_min)
 {
+	if (pid->hide_pid == HIDEPID_NOT_PTRACEABLE)
+		return ptrace_may_access(task, PTRACE_MODE_READ_FSCREDS);
+
 	if (pid->hide_pid < hide_pid_min)
 		return true;
 	if (in_group_p(pid->pid_gid))
@@ -3926,6 +3929,14 @@ struct dentry *proc_pid_lookup(struct dentry *dentry, unsigned int flags)
 	rcu_read_unlock();
 	if (!task)
 		goto out;
+
+	/* Limit procfs to only ptraceable tasks */
+	if (ns->hide_pid == HIDEPID_NOT_PTRACEABLE) {
+		if (!has_pid_permissions(ns, task, HIDEPID_NO_ACCESS)) {
+			put_task_struct(task);
+			goto out;
+		}
+	}
 
 	result = proc_pid_instantiate(dentry, task, NULL);
 	put_task_struct(task);
