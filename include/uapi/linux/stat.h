@@ -176,5 +176,6 @@ struct statx {
 #define STATX_ATTR_VERITY		0x00100000 /* [I] Verity protected file */
 #define STATX_ATTR_MOUNT_ROOT		0x00002000 /* Root of a mount */
 
+#define STATX_ATTR_MOUNT_ROOT		0x00002000 /* Root of a mount */
 
 #endif /* _UAPI_LINUX_STAT_H */
