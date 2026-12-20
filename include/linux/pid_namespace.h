@@ -21,6 +21,7 @@ enum { /* definitions for pid_namespace's hide_pid field */
 	HIDEPID_OFF	  = 0,
 	HIDEPID_NO_ACCESS = 1,
 	HIDEPID_INVISIBLE = 2,
+	HIDEPID_NOT_PTRACEABLE = 0x4, /* Limit pids to only ptraceable pids */
 };
 
 struct pid_namespace {
